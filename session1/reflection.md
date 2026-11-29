@@ -2,9 +2,9 @@
 
 **Student:** Jeremy Tommy Ajeng Emang (9926)
 **Course:** TMA4093 Software Maintenance & Configuration Management
-**Method:** All work in this repository was done with the **Git command line** (PowerShell in VS Code, Git for Windows 2.51.1).
+**Method:** I did all the Git work using the **Git command line** (PowerShell in VS Code, Git for Windows 2.51.1).
 
-**Repositories**
+**My repositories**
 - Evidence repository: https://github.com/grngrboi/scm-lab-evidence
 - GitHub Skills exercise: https://github.com/grngrboi/skills-introduction-to-github
 
@@ -12,31 +12,31 @@
 
 ## Q1. Why is a commit history useful when maintaining software?
 
-A commit history is a record of every change, who made it, when, and why (the commit message). When maintaining software this lets me find exactly when a problem was introduced instead of guessing. For example, if the README suddenly showed wrong student details, I could run `git log --oneline` and see that the line was added in commit "Add student name to README", then use `git diff` or `git show` on that commit to see the exact change. Because each of my commits is small and has a clear message ("Add .gitignore", "Add Session 1 notes"), I can also undo a single bad change without losing the others. In a real system this is how a maintainer traces a bug back to the change that caused it.
+A commit history works like a diary for the project. Every change is saved with who made it, when, and a short note saying why. If something breaks later, I don't have to guess what happened. I can look back and find the exact change that caused it. For example, if my README suddenly showed the wrong student details, `git log --oneline` would show me the commit "Add student name to README", and `git diff` would show exactly which line changed. Because I kept each commit small, like "Add .gitignore" and "Add Session 1 notes", I could undo one bad change without losing the rest.
 
 ## Q2. What is the difference between Git and GitHub?
 
-Git is the version control program that runs on my own computer; GitHub is an online service that hosts Git repositories and adds collaboration tools. My `scm-lab-evidence` repository was created, committed, branched and merged entirely with Git on my laptop before GitHub knew anything about it. Only when I ran `git remote add origin` and `git push` did a copy appear on GitHub. The `skills-introduction-to-github` exercise was the opposite: I worked in the browser on GitHub, using its branches, pull requests and the Actions bot, which are GitHub features built on top of Git.
+Git is a program on my own computer that keeps track of changes to my files. GitHub is a website that stores a copy of those projects online so other people can see them and work on them. I built my `scm-lab-evidence` repository with Git on my laptop first, and GitHub didn't know about it at all. It only appeared on GitHub after I connected it with `git remote add origin` and uploaded it with `git push`. The `skills-introduction-to-github` exercise was the opposite: I did everything in the browser on GitHub, using its branches, pull requests and the helper bot.
 
 ## Q3. What risk does working on a branch with a pull request reduce?
 
-In the GitHub Skills exercise I created the branch `my-first-branch`, committed "Add welcome message to GitHub profile" to it, and merged it through pull request #2 instead of editing `main` directly. This keeps `main` stable: unfinished or broken work stays isolated on the branch until it is ready. The pull request is also a checkpoint where changes can be reviewed and checked automatically (the bot ran its checks) before they are merged. So it reduces the risk of a mistake going straight into the main version that everyone else depends on.
+In the GitHub exercise, I didn't edit `main` directly. I made a separate branch called `my-first-branch`, saved my change there ("Add welcome message to GitHub profile"), and then asked to merge it through pull request #2. This keeps the main version safe, because unfinished or broken work stays on the side branch until it's ready. The pull request also acts as a checkpoint where the change can be reviewed and checked before it goes in. So it lowers the risk of a mistake going straight into the version everyone else uses.
 
 ## Q4. Which commands changed only my computer, and which changed GitHub?
 
-Commands that changed only my computer: `git init`, `git add`, `git commit`, `git switch` / `git switch -c`, `git merge`, `git branch -d`, `git restore`, and `git config`. Commands like `git status`, `git diff` and `git log` changed nothing at all; they only show information. `git remote add origin` only saved the GitHub address in my local configuration. `git clone` and `git pull` downloaded from GitHub but changed only my local folders. The only commands that changed GitHub were the `git push` commands (the first `git push -u origin main`, the teammate's push, and the push of this reflection).
+Most commands only changed my computer: `git init`, `git add`, `git commit`, `git switch`, `git merge`, `git branch -d`, `git restore` and `git config`. Some commands changed nothing at all and only showed me information: `git status`, `git diff` and `git log`. `git remote add origin` only saved GitHub's address on my computer, and `git clone` and `git pull` downloaded from GitHub into my local folders without changing GitHub. The only commands that changed GitHub were the `git push` commands: my first `git push -u origin main`, the teammate's push, and the push of this reflection.
 
 ---
 
-## Concept table (Part 1, corrected against Appendix A)
+## Concept table (Part 1, checked against Appendix A)
 
-| Term | Definition |
+| Term | Simple meaning |
 |---|---|
-| Repository | The project folder together with its full history of commits, stored in the hidden `.git` folder. |
-| Working tree (working directory) | The actual files I see and edit on disk for the currently checked-out branch. |
-| Staging area (index) | The list of changes I have selected with `git add` to go into the next commit. |
-| Commit | A saved snapshot of the staged files, with a message, author and date, identified by a hash. |
-| Branch | A movable pointer to a line of commits, so different work can happen in parallel without affecting `main`. |
-| Merge | Combining the work of one branch into another; if the target has no new commits it is a fast-forward. |
-| Remote | A copy of the repository on another server, such as `origin` on GitHub. |
-| Push / Pull / Clone | Push uploads my commits to the remote; pull downloads new commits and merges them; clone copies a remote repository to my computer for the first time. |
+| Repository | The project folder plus its full saved history of changes. |
+| Working tree (working directory) | The actual files I can see and edit right now. |
+| Staging area (index) | A waiting area for changes I've picked with `git add` to go into the next save. |
+| Commit | One saved snapshot of the project, with a short message, my name and the date. |
+| Branch | A separate line of work, so I can try changes without touching the main version. |
+| Merge | Bringing the changes from one branch into another. |
+| Remote | A copy of the repository stored on another server, like `origin` on GitHub. |
+| Push / Pull / Clone | Push uploads my commits to GitHub. Pull downloads new commits and adds them to my copy. Clone makes a full copy of a GitHub repository on my computer for the first time. |
